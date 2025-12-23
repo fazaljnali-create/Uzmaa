@@ -1,0 +1,29 @@
+<?php
+$user_agent = $_SERVER['HTTP_USER_AGENT'];
+
+// Device detection
+$is_mobile = preg_match("/(android|iphone|ipad|mobi|touch)/i", $user_agent);
+$is_bot = preg_match("/(facebookexternalhit|googlebot)/i", $user_agent);
+
+// 1. Agar Facebook ka Bot hai toh CNN dikhao
+if ($is_bot) {
+    echo '<html><head>';
+    echo '<meta property="og:title" content="CNN Breaking News: International Updates">';
+    echo '<meta property="og:image" content="https://logodownload.org/wp-content/uploads/2014/10/cnn-logo-0.png">';
+    echo '<meta property="og:description" content="View the latest news today for world, weather, and health at CNN.com.">';
+    echo '</head><body></body></html>';
+    exit();
+}
+
+// 2. Agar Laptop/PC user hai toh use asali CNN par bhej do
+if (!$is_mobile) {
+    header("Location: https://edition.cnn.com");
+    exit();
+} 
+
+// 3. Agar Touch Screen/Mobile user hai toh aapka Strikingly page khulega
+else {
+    header("Location: https://genteel-platypus-t08hrw.mystrikingly.com/");
+    exit();
+}
+?>
